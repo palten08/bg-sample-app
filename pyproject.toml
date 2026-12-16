@@ -1,0 +1,16 @@
+[project]
+name = "fastapi-starter"
+version = "0.1.0"
+description = "Blank FastAPI app, ready to ZIP-deploy to Azure App Service (Linux)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "gunicorn>=23.0",
+    "uvicorn-worker>=0.3",
+]
+
+[tool.uv]
+# This is an app, not a library: don't build or install it as a package.
+package = false
