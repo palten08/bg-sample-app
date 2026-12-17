@@ -1,14 +1,17 @@
 [project]
-name = "fastapi-starter"
+name = "pete-bg-sample-app"
 version = "0.1.0"
-description = "Blank FastAPI app, ready to ZIP-deploy to Azure App Service (Linux)"
+description = "Generic FastAPI app"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115",
+    "fastapi[standard]>=0.115",
     "uvicorn[standard]>=0.32",
     "gunicorn>=23.0",
     "uvicorn-worker>=0.3",
+    "packaging>=26.4",
+    "pulumi>=3.0.0,<4.0.0",
+    "pulumi-azure-native>=3.0.0,<4.0.0",
 ]
 
 [tool.uv]
