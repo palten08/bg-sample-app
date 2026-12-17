@@ -23,6 +23,10 @@ resources:
       ref: ${{ parameters.templatesRefName }}
       endpoint: GitHub
 
+variables:
+  - name: PULUMI_ORG
+    value: 'pluisi'
+
 stages:
   - stage: Setup
     displayName: 'Setup Jobs'
