@@ -1,0 +1,5 @@
+environment:
+  - bg-sample-project/azure
+
+config:
+  azure-native:location: WestUS2
