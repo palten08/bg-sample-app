@@ -30,6 +30,7 @@ variables:
 stages:
   - stage: Setup
     displayName: 'Setup Jobs'
+    isSkippable: false
     jobs:
       - job: PulumiCloudLogin
         displayName: 'OIDC login to Pulumi Cloud'
@@ -40,6 +41,7 @@ stages:
               azureSubscription: 'Pete Dev'
       - job: PulumiESCOpen
         displayName: 'Open Pulumi ESC Environments'
+        dependsOn: PulumiCloudLogin
         steps:
           - checkout: none
           - template: pulumi/esc-open.yml@templates
