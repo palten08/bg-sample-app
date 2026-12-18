@@ -34,7 +34,12 @@ stages:
       - job: PulumiCloudLogin
         displayName: 'OIDC login to Pulumi Cloud'
         steps:
-          - checkout: self
+          - checkout: none
           - template: pulumi/login.yml@templates
             parameters:
               azureSubscription: 'Pete Dev'
+      - job: PulumiESCOpen
+        displayName: 'Open Pulumi ESC Environments'
+        steps:
+          - checkout: none
+          - template: pulumi/esc-open.yml@templates
