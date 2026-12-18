@@ -12,9 +12,6 @@ trigger:
 pr:
   - develop
 
-pool:
-  vmImage: ubuntu-24.04
-
 resources:
   repositories:
     - repository: templates
@@ -28,20 +25,16 @@ variables:
     value: 'pluisi'
 
 stages:
-  - stage: Setup
-    displayName: 'Setup Jobs'
-    isSkippable: false
+  - stage: Deployment
+    displayName: 'Deploy BG Sample App'
     jobs:
-      - job: PulumiCloudLogin
-        displayName: 'OIDC login to Pulumi Cloud'
-        steps:
-          - checkout: none
-          - template: pulumi/login.yml@templates
-            parameters:
-              azureSubscription: 'Pete Dev'
-      - job: PulumiESCOpen
-        displayName: 'Open Pulumi ESC Environments'
-        dependsOn: PulumiCloudLogin
-        steps:
-          - checkout: none
-          - template: pulumi/esc-open.yml@templates
+      - deployment: Deploy
+        displayName: 'Deploy BG Sample App'
+        pool:
+          vmImage: ubuntu-24.04
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - template: full-pipelines/bg-deploy.yml@templates
