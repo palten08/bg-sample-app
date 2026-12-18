@@ -30,6 +30,7 @@ stages:
     jobs:
       - deployment: Deploy
         displayName: 'Deploy BG Sample App'
+        environment: 'PeteDev'
         pool:
           vmImage: ubuntu-24.04
         strategy:
