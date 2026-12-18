@@ -2,6 +2,10 @@ parameters:
   - name: templatesRefName
     type: string
     default: refs/heads/main
+  - name: escEnvironments
+    type: object
+    displayName: 'The ESC environments associated with the project'
+    default: ['bg-sample-project/azure']
 
 
 trigger:
@@ -39,3 +43,5 @@ stages:
               steps:
                 - checkout: self
                 - template: full-pipelines/bg-deploy.yml@templates
+                  parameters:
+                    escEnvironments: ${{ parameters.escEnvironments }}
