@@ -1,7 +1,12 @@
 """An Azure RM Python Pulumi program"""
 
 import pulumi
-
-from pulumi_azure_native import resources
+import pulumi_azure_native as azure_native
 
 config = pulumi.Config()
+azure_config = config.require_object("azure-config")
+naming_config = azure_config["naming"]
+
+resource_group = azure_native.resources.ResourceGroup("resourceGroup",
+    resource_group_name=naming_config["resourceGroup"],
+    location=azure_config["region"])
