@@ -9,4 +9,4 @@ app = FastAPI(title=APP_NAME)
 
 @app.get("/")
 def root() -> dict[str, str]:
-    return {"message": f"Hello from {APP_NAME}"}
+    return {"message": f"{APP_NAME} is a trillion dollar app"}
