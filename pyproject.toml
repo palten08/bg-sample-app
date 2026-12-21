@@ -10,10 +10,13 @@ dependencies = [
     "gunicorn>=23.0",
     "uvicorn-worker>=0.3",
     "packaging>=26.4",
-    "pulumi>=3.0.0,<4.0.0",
-    "pulumi-azure-native>=3.0.0,<4.0.0",
 ]
 
 [tool.uv]
 # This is an app, not a library: don't build or install it as a package.
 package = false
+
+[tool.uv.workspace]
+members = [
+    "infra",
+]
